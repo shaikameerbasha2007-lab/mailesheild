@@ -1,0 +1,6 @@
+{
+  "name": "MailShield AI",
+  "description": "Prompt injection defence AI email agent with real Gemini function calling, backend security enforcement, execution traces, and confirmation gates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

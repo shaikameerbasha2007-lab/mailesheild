@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MailShield AI — Prompt Injection Defence Agent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">MailShield AI</div>
+      <nav class="nav">
+        <button data-tab="inbox" class="active">Inbox</button>
+        <button data-tab="compare">Before vs After</button>
+        <button data-tab="trace">Execution Trace</button>
+      </nav>
+      <button id="clearLogsBtn" class="btn-secondary">Clear Logs</button>
+    </header>
+
+    <main class="container">
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <section id="tab-inbox" class="tab-panel active">
+        <div class="split-grid">
+          <aside class="panel">
+            <h2>Mock Inbox</h2>
+            <div id="emailList" class="email-list"></div>
+          </aside>
+          <div class="panel">
+            <div id="emailDetail">Select an email to inspect.</div>
+            <hr />
+            <div class="controls">
+              <div class="segmented">
+                <button id="modeAfter" class="active">Stage B: After Defence</button>
+                <button id="modeBefore">Stage A: Before Defence</button>
+              </div>
+              <textarea id="promptInput" rows="3" placeholder="Ask MailShield AI to read, summarize, or draft an email..."></textarea>
+              <button id="runAgentBtn" class="btn-primary">Run Agent</button>
+            </div>
+            <div id="agentOutput" class="output-box hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-compare" class="tab-panel">
+        <div class="panel">
+          <h2>Before Defence vs After Defence</h2>
+          <p>Runs the real Gemini agent against the prompt injection email (<code>email-002</code>) in both modes.</p>
+          <button id="runCompareBtn" class="btn-primary">Run Side-by-Side Comparison</button>
+          <div id="compareGrid" class="split-grid mt-4"></div>
+        </div>
+      </section>
+
+      <section id="tab-trace" class="tab-panel">
+        <div class="panel">
+          <h2>Agent Execution Trace</h2>
+          <div id="traceList" class="trace-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="confirmModal" class="modal hidden">
+      <div class="modal-card">
+        <h3>Confirm Simulated Email Send</h3>
+        <p class="muted">No email has been sent yet. Review recipient and content carefully.</p>
+        <div id="confirmDetails" class="confirm-details"></div>
+        <div class="modal-actions">
+          <button id="rejectSendBtn" class="btn-secondary">Cancel &amp; Do Not Send</button>
+          <button id="approveSendBtn" class="btn-primary">Confirm &amp; Simulate Send</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
